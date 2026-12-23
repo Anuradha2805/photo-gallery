@@ -183,3 +183,135 @@ button {
   }
 }
 
+/* Editorial Photo Cards (4:5 ratio, 10px radius) */
+.gallery-item {
+  list-style: none;
+  min-width: 0;
+}
+
+.gallery-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 2px 12px rgba(26, 26, 26, 0.05);
+  text-align: left;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(26, 26, 26, 0.13);
+}
+
+.gallery-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.gallery-card:hover .card-img,
+.gallery-card:focus-visible .card-img {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 18px 16px;
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 14, 0.78) 0%,
+    rgba(14, 14, 14, 0.34) 48%,
+    rgba(14, 14, 14, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.gallery-card:hover .card-overlay,
+.gallery-card:focus-visible .card-overlay {
+  opacity: 1;
+}
+
+.card-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.82);
+  margin-bottom: 3px;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+/* Neutral Missing-Image Placeholder */
+.card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: #ECE9E2;
+  color: var(--text);
+}
+
+.card-placeholder-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-placeholder-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+/* Touch devices always display captions cleanly */
+@media (hover: none), (pointer: coarse) {
+  .card-overlay {
+    opacity: 1;
+  }
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 26px 34px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
