@@ -1,4 +1,4 @@
-/* Curated 12-photo editorial collection (3 photos per category) */
+/* Curated 24-photo editorial collection (6 photos per category) */
 const PHOTOS = [
   {
     src: 'images/nature-1.jpg',
@@ -71,6 +71,78 @@ const PHOTOS = [
     title: 'Misty Pier',
     category: 'Travel',
     alt: 'Weathered wooden jetty extending across rocky shallows into dense white horizon fog'
+  },
+  {
+    src: 'images/nature-4.jpg',
+    title: 'Basalt Cathedral',
+    category: 'Nature',
+    alt: 'Hexagonal volcanic sea stacks rising from foaming surf along a dark slate beach'
+  },
+  {
+    src: 'images/architecture-4.jpg',
+    title: 'Concrete Canyon Light',
+    category: 'Architecture',
+    alt: 'Angled raw concrete walls framing bright courtyard sky inside a sculptural modern atrium'
+  },
+  {
+    src: 'images/people-4.jpg',
+    title: 'Wrought Iron Portrait',
+    category: 'People',
+    alt: 'Woman in tortoiseshell glasses and striped knit standing calmly beside ornate black ironwork'
+  },
+  {
+    src: 'images/travel-4.jpg',
+    title: 'Seochon Timber Lane',
+    category: 'Travel',
+    alt: 'Sunlit tiled-roof hanok café with open wooden shutters along a quiet lane in Seoul'
+  },
+  {
+    src: 'images/nature-5.jpg',
+    title: 'Porcelain Iris',
+    category: 'Nature',
+    alt: 'Translucent pale lavender and cream iris petals illuminated delicately against shadow'
+  },
+  {
+    src: 'images/architecture-5.jpg',
+    title: 'Coffer Skylight',
+    category: 'Architecture',
+    alt: 'Symmetrical concrete waffle ceiling grid converging toward a bright square overhead skylight'
+  },
+  {
+    src: 'images/people-5.jpg',
+    title: 'Afternoon Violin, Palermo',
+    category: 'People',
+    alt: 'Violinist in a dark vest and flat cap playing beside textured limestone in warm Sicilian light'
+  },
+  {
+    src: 'images/travel-5.jpg',
+    title: 'Dotonbori Canal',
+    category: 'Travel',
+    alt: 'Electric evening reflections dancing along dark canal water beneath neon storefronts in Osaka'
+  },
+  {
+    src: 'images/nature-6.jpg',
+    title: 'Ginkgo Reverie',
+    category: 'Nature',
+    alt: 'Golden autumn ginkgo leaves floating across dark stillness inside a carved temple stone basin'
+  },
+  {
+    src: 'images/architecture-6.jpg',
+    title: 'Plaster Aperture',
+    category: 'Architecture',
+    alt: 'Minimal white sculpted plaster opening layered in soft diffused daylight and geometric shadow'
+  },
+  {
+    src: 'images/people-6.jpg',
+    title: 'Still Gaze',
+    category: 'People',
+    alt: 'Intimate close-up portrait in muted overcast daylight with quiet eye contact and shallow focus'
+  },
+  {
+    src: 'images/travel-6.jpg',
+    title: 'Shinjuku Crossroads',
+    category: 'Travel',
+    alt: 'Pedestrians crossing an illuminated Tokyo intersection framed by towering blue-hour facades'
   }
 ];
 

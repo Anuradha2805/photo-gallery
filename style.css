@@ -519,6 +519,20 @@ button {
   }
 }
 
+@media (max-height: 520px) {
+  .lightbox {
+    padding: 10px;
+  }
+
+  .lightbox-frame {
+    gap: 8px;
+  }
+
+  .lightbox-img {
+    max-height: calc(100dvh - 130px);
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
