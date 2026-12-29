@@ -245,10 +245,163 @@ function handleFilterSelect(nextCategory) {
   }, 250);
 }
 
+/* Display the photo at currentIndex inside the lightbox dialog */
+function updateLightboxContent() {
+  const photo = filteredPhotos[currentIndex];
+  if (!photo) return;
 
-function openLightbox() {}
+  lightboxFallback.hidden = true;
+  lightboxImage.hidden = false;
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.alt;
+  lightboxTitle.textContent = photo.title;
+  lightboxCategory.textContent = photo.category;
+  lightboxCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
+}
+
+/* Open the lightbox dialog for a chosen photo index and lock background scroll */
+function openLightbox(index, triggerButton) {
+  if (!filteredPhotos.length) return;
+
+  if (closeTimerId) {
+    clearTimeout(closeTimerId);
+    closeTimerId = null;
+  }
+
+  currentIndex = ((index % filteredPhotos.length) + filteredPhotos.length) % filteredPhotos.length;
+  lastTrigger = triggerButton || document.activeElement;
+
+  updateLightboxContent();
+
+  document.documentElement.classList.add('scroll-locked');
+  document.body.classList.add('scroll-locked');
+
+  if (typeof lightbox.showModal === 'function') {
+    if (!lightbox.open) lightbox.showModal();
+  } else {
+    lightbox.setAttribute('open', '');
+  }
+
+  requestAnimationFrame(() => {
+    lightbox.classList.add('is-open');
+    lightboxClose.focus({ preventScroll: true });
+  });
+}
+
+/* Close the lightbox dialog cleanly, unlock scroll, and restore card focus */
+function closeLightbox() {
+  if (closeTimerId) {
+    clearTimeout(closeTimerId);
+    closeTimerId = null;
+  }
+
+  lightbox.classList.remove('is-open');
+
+  const finalizeClose = () => {
+    closeTimerId = null;
+    if (typeof lightbox.close === 'function' && lightbox.open) {
+      lightbox.close();
+    } else {
+      lightbox.removeAttribute('open');
+    }
+
+    document.documentElement.classList.remove('scroll-locked');
+    document.body.classList.remove('scroll-locked');
+
+    if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
+      lastTrigger.focus({ preventScroll: true });
+      lastTrigger = null;
+    }
+  };
+
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion) {
+    finalizeClose();
+  } else {
+    closeTimerId = setTimeout(finalizeClose, 220);
+  }
+}
+
+/* Navigate forward or backward within the currently filtered photos, wrapping around */
+function stepLightbox(direction) {
+  if (!filteredPhotos.length) return;
+  const total = filteredPhotos.length;
+  currentIndex = (currentIndex + direction + total) % total;
+  updateLightboxContent();
+}
+
+/* Attach all event listeners for lightbox controls, keyboard, backdrop, and swipe */
+function bindEvents() {
+  lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+  lightboxNext.addEventListener('click', () => stepLightbox(1));
+  lightboxClose.addEventListener('click', closeLightbox);
+
+  lightboxImage.addEventListener('error', () => {
+    const photo = filteredPhotos[currentIndex];
+    lightboxImage.hidden = true;
+    lightboxFallbackTitle.textContent = photo ? photo.title : '';
+    lightboxFallback.hidden = false;
+  });
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  lightbox.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeLightbox();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const isDialogOpen = lightbox.hasAttribute('open') || lightbox.open || lightbox.classList.contains('is-open');
+    if (!isDialogOpen) return;
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepLightbox(1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepLightbox(-1);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+    }
+  });
+
+  lightbox.addEventListener(
+    'touchstart',
+    (event) => {
+      if (!event.changedTouches || !event.changedTouches.length) return;
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  lightbox.addEventListener(
+    'touchend',
+    (event) => {
+      if (!event.changedTouches || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+}
+
+/* Initialize filter bar, photo grid, and interaction listeners on startup */
 function initGallery() {
   renderFilterBar();
   renderGalleryGrid();
+  bindEvents();
 }
+
 document.addEventListener('DOMContentLoaded', initGallery);
