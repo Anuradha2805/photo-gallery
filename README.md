@@ -8,6 +8,7 @@ Hosted via GitHub Pages: **https://anuradha2805.github.io/photo-gallery/**
 
 ## Features
 
+- **Project Scale:** `24` curated local JPEG photographs (`6` per category across `Nature`, `Architecture`, `People`, and `Travel`).
 - **Warm Editorial Styling:** Alabaster (`#FAFAF8`) canvas, terracotta (`#B04627`) accents, `Playfair Display` headings, and `Inter` UI typography.
 - **Responsive 4:5 Card Grid:** Adapts cleanly across viewports (`4` columns `> 1100px`, `3` columns `> 800px`, `2` columns `> 480px`, `1` column `<= 480px`) inside a centered `1200px` container with `20px` gaps.
 - **Interactive Category Filters:** Filter across `All`, `Nature`, `Architecture`, `People`, and `Travel` with live item counts, `aria-pressed` states, and `250ms` fade transitions.
@@ -26,8 +27,8 @@ photo-gallery/
 ├── style.css
 ├── script.js
 └── images/
-    ├── architecture-1.jpg … 3.jpg
-    ├── nature-1.jpg … 3.jpg
-    ├── people-1.jpg … 3.jpg
-    └── travel-1.jpg … 3.jpg
+    ├── architecture-1.jpg … 6.jpg
+    ├── nature-1.jpg … 6.jpg
+    ├── people-1.jpg … 6.jpg
+    └── travel-1.jpg … 6.jpg
 ```
